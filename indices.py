@@ -93,7 +93,7 @@ def analyser(detective, verite):
 
 def afficher_cartes(detective, verite):
     for carte in cartes_trouvees(detective, verite):
-        print("\n◈ " + carte["titre"])
+        print("\n " + carte["titre"])
         print(carte["texte"])
 
 
@@ -103,7 +103,7 @@ def afficher_scores(scores):
     for couple in trier(scores):
         nom = CODES[couple[0]]
         if premier:
-            print("{:<20} {:>3} ◄".format(nom, couple[1]))
+            print("{:<20} {:>3}".format(nom, couple[1]))
             premier = False
         else:
             print("{:<20} {:>3}".format(nom, couple[1]))

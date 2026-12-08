@@ -15,11 +15,11 @@ def ecrire_json(donnees, nom):
 
 def noter_au_journal(message):
     date_heure = time.strftime("%d/%m/%Y %H:%M:%S")
-    with open("data/journal.txt", "a", encoding="utf-8") as f:
+    with open(chemin("data/journal_enquete.txt"), "a", encoding="utf-8") as f:
         f.write("[" + date_heure + "] " + message + "\n")
 
 def remplacer_rapport(contenu):
-    with open(chemin("rapport_fianl.txt"), "w", encoding="utf-8") as f:
+    with open(chemin("data/rapport_final.txt"), "w", encoding="utf-8") as f:
         f.write(contenu)
 
 def trier(scores):
