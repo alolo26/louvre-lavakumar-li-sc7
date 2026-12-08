@@ -3,6 +3,7 @@ import time
 from utils import charger_fichier, ecrire_json, noter_au_journal
 from personnages import VISITEURS, EMPLOYES, CODES
 from indices import choisir_indices
+from mini_jeux import enigme_logique
 from sauvegarde import verifier, charger, sauvegarder, effacer
 
 TYPES_AFFAIRE = ["voleur_unique", "voleur_complice", "mise_en_scene", "faux_vol"]
@@ -86,7 +87,7 @@ def _chapitre1(detective, contexte, verite):
     print("Paris, 8 h 05. Une nuit froide de mars vient de s'achever.")
     print("Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.")
     print("« Détective {}, il faut venir immédiatement ! Cette nuit, la Galerie".format(detective["nom"]))
-    print("d'Apollon a été dérobée. Quatre pièces majeures ont disparu »")
+    print("d'Apollon a été cambriolée. Quatre pièces majeures ont disparu ! »")
     time.sleep(1)
     print("\nListe des pièces disparues :")
     for objet in charger_fichier("objets_voles.json"):
@@ -95,10 +96,47 @@ def _chapitre1(detective, contexte, verite):
             objet["emplacement"], _formater_montant(objet["valeur_estimee"])))
         time.sleep(0.5)
     print("\nValeur totale estimée : {}".format(_formater_montant(verite["vol_au_depart"])))
-    print("\nVous gagnez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme")
+    print("\nVous rejoignez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme")
     print("neutralisé, et un personnel sous le choc. L'enquête commence.")
     noter_au_journal("Chapitre 1 terminé : découverte du vol de quatre bijoux.")
     detective["chapitre"] = 2
+    entrer()
+
+
+def _relever_indice(detective, code, verite):
+    if code in choisir_indices(verite["type_affaire"]):
+        if code not in detective["indices_trouves"]:
+            detective["indices_trouves"].append(code)
+            print("[+ Indice {} ajouté à votre dossier]".format(code))
+
+
+def _chapitre2(detective, contexte, verite):
+    print("\n" + "=" * 62)
+    print("CHAPITRE 2 — INSPECTION DE LA SCÈNE")
+    print("=" * 62)
+    time.sleep(1)
+    vitrines = []
+    for objet in charger_fichier("objets_voles.json"):
+        vitrines.append(objet["vitrine"])
+    print("La scène est bouclée, rubalises déployées. Vous examinez les vitrines :")
+    print("les serrures {} présentent des micro-rayures récentes,".format(", ".join(vitrines)))
+    print("et le système d'alarme a été neutralisé de 23 h 52 à 00 h 01.")
+    time.sleep(1)
+    _relever_indice(detective, "I01", verite)
+    print("\nSeule une personne connaissant le code de maintenance a pu agir ainsi.")
+    print("Le directeur vous confie les accès : « Ouvrez la salle des caméras pour")
+    print("consulter les enregistrements de la nuit. »")
+    time.sleep(1)
+    reussite = enigme_logique(detective)
+    if reussite:
+        print("\nLa salle des caméras est ouverte grâce au code.")
+        noter_au_journal("Chapitre 2 : alarme neutralisée (I01), salle des caméras ouverte avec le code.")
+    else:
+        print("\nLa porte cède : la salle des caméras est ouverte.")
+        noter_au_journal("Chapitre 2 : alarme neutralisée (I01), salle des caméras forcée.")
+    print("Les images sont copiées ; leur analyse demandera quelques heures")
+    print("(elle sera disponible au chapitre 4).")
+    detective["chapitre"] = 3
     entrer()
 
 
@@ -124,6 +162,8 @@ def debuter_enquete(detective):
     while detective["chapitre"] <= 6:
         if detective["chapitre"] == 1:
             _chapitre1(detective, contexte, verite)
+        elif detective["chapitre"] == 2:
+            _chapitre2(detective, contexte, verite)
         else:
             print("\nLe chapitre {} n'est pas encore disponible.".format(detective["chapitre"]))
             return
