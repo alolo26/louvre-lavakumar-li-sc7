@@ -9,12 +9,12 @@ def _charger_enigme(identifiant):
 
 def _normaliser(texte):
     texte = texte.strip().lower()
-    accents = [("à", "a"), ("â", "a"), ("ä", "a"),
+    accents = [("à", "a"), ("â", "a"),
                ("é", "e"), ("è", "e"), ("ê", "e"), ("ë", "e"),
                ("î", "i"), ("ï", "i"),
-               ("ô", "o"), ("ö", "o"),
-               ("ù", "u"), ("û", "u"), ("ü", "u"),
-               ("ç", "c"), ("ÿ", "y")]
+               ("ô", "o"),
+               ("ù", "u"), ("û", "u"),
+               ("ç", "c")]
     for couple in accents:
         texte = texte.replace(couple[0], couple[1])
     return texte
