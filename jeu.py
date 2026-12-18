@@ -3,7 +3,8 @@ import time
 from utils import charger_fichier, ecrire_json, noter_au_journal
 from personnages import VISITEURS, EMPLOYES, CODES
 from indices import choisir_indices
-from mini_jeux import enigme_logique
+from mini_jeux import enigme_logique, mots_cles
+from enquete import trouver_personne, interroger
 from sauvegarde import verifier, charger, sauvegarder, effacer
 
 TYPES_AFFAIRE = ["voleur_unique", "voleur_complice", "mise_en_scene", "faux_vol"]
@@ -140,6 +141,57 @@ def _chapitre2(detective, contexte, verite):
     entrer()
 
 
+def _chapitre3(detective, contexte, verite):
+    print("\n" + "=" * 62)
+    print("CHAPITRE 3 — INTERROGATOIRES")
+    print("=" * 62)
+    time.sleep(1)
+    print("Sept visiteurs étaient présents au musée durant la nuit :")
+    for personne in VISITEURS:
+        print("  {} — {} ({})".format(personne[0], personne[1], personne[2]))
+    print("\nCinq employés étaient de service :")
+    for personne in EMPLOYES:
+        print("  {} — {} ({})".format(personne[0], personne[1], personne[2]))
+    print("\nInterrogez les personnes une à une. Tapez un code (V01 à V07, E01 à")
+    print("E05), 'aide' pour rappeler la liste, ou 'suite' pour passer au chapitre")
+    print("suivant.")
+
+    termine = False
+    while not termine:
+        saisie = input("\nCode : ").strip()
+        if saisie.lower() == "suite":
+            termine = True
+        elif saisie.lower() == "aide":
+            print("Visiteurs : V01 à V07. Employés : E01 à E05.")
+        else:
+            code = saisie.upper()
+            categorie, nom, role = trouver_personne(code)
+            if categorie == None:
+                print("Code inconnu. Tapez 'aide' pour afficher les codes disponibles.")
+            else:
+                interroger(detective, code, verite, contexte)
+
+    print("\nAvant de quitter le musée, un gardien vous remet le registre de nuit")
+    print("retrouvé sur une clé USB dans le bureau de la sécurité.")
+    _relever_indice(detective, "I03", verite)
+    reussite = mots_cles(detective)
+    if reussite:
+        _relever_indice(detective, "I04", verite)
+    else:
+        print("Le registre reste inexploitable : vous n'en tirez rien de plus.")
+    if "I05" in choisir_indices(verite["type_affaire"]):
+        print("\nEn recoupant les déclarations, vous repérez une contradiction nette.")
+        _relever_indice(detective, "I05", verite)
+
+    if reussite:
+        resultat = "réussi"
+    else:
+        resultat = "échoué"
+    noter_au_journal("Chapitre 3 : {} personne(s) interrogée(s), mini-jeu des mots-clés {}.".format(len(contexte["interroges"]), resultat))
+    detective["chapitre"] = 4
+    entrer()
+
+
 def debuter_enquete(detective):
     reprise = False
     if verifier():
@@ -164,6 +216,8 @@ def debuter_enquete(detective):
             _chapitre1(detective, contexte, verite)
         elif detective["chapitre"] == 2:
             _chapitre2(detective, contexte, verite)
+        elif detective["chapitre"] == 3:
+            _chapitre3(detective, contexte, verite)
         else:
             print("\nLe chapitre {} n'est pas encore disponible.".format(detective["chapitre"]))
             return
