@@ -1,36 +1,6 @@
 {
-    "detective": {
-        "nom": "l",
-        "chapitre": 3,
-        "score": 10,
-        "suspects_identifies": [],
-        "indices_trouves": [
-            "I01"
-        ]
-    },
-    "contexte": {
-        "interroges": []
-    },
-    "verite": {
-        "coupable_principal": null,
-        "complice": null,
-        "type_affaire": "faux_vol",
-        "innocente": null,
-        "vol_au_depart": 20600000,
-        "scores_de_base": {
-            "V01": 29,
-            "V02": 23,
-            "V03": 27,
-            "V04": 12,
-            "V05": 12,
-            "V06": 15,
-            "V07": 14,
-            "E01": 5,
-            "E02": 16,
-            "E03": 16,
-            "E04": 12,
-            "E05": 28
-        }
-    },
-    "sauvegarde_le": "18/12/2026 22:38:40"
+  "detective": null,
+  "contexte": null,
+  "verite": null,
+  "sauvegarde_le": null
 }
