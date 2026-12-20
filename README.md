@@ -125,6 +125,3 @@ Fichiers générés automatiquement : `verite_partie.json`, `journal_enquete.txt
 | Affaire de type faux vol | I03, I04 et I05 ne sont jamais ajoutés | ✅ |
 | Quitter puis relancer | reprise au bon chapitre, même scénario | ✅ |
 | [chapitres 4 à 6]| | |
-
-
-### A EFFACER QUAND CA SERA OK ET RECOMMIT AVEC LE MESSAGE DEPOT INTERMEDIAIRE
