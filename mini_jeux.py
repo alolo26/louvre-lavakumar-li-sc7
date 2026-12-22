@@ -62,3 +62,39 @@ def mots_cles(detective):
                 print("Ce n'est pas le bon mot (-2 points, {} tentative(s) restante(s)). Indice : {}".format(tentatives, enigme["indice"]))
     print("Trois erreurs. La bonne réponse était : « {} ».".format(enigme["reponse"]))
     return False
+
+
+def incoherence(detective, verite):
+    enigme = _charger_enigme("E03")
+    version = {}
+    for v in enigme["versions"]:
+        if v["type"] == verite["type_affaire"]:
+            version = v
+    if version == {}:
+        return False
+
+    print("\n--- DÉTECTION D'INCOHÉRENCES ---")
+    print(version["question"])
+    lettres = []
+    for lettre in version["choix"]:
+        print("{}. {}".format(lettre, version["choix"][lettre]))
+        lettres.append(lettre)
+    texte_choix = ", ".join(lettres[:-1]) + " ou " + lettres[-1]
+
+    tentatives = 3
+    while tentatives > 0:
+        choix = input("Votre choix ({}) : ".format(texte_choix)).strip().upper()
+        if choix not in lettres:
+            print("Choix invalide : répondez par {}.".format(texte_choix))
+        elif choix == version["bonne_reponse"]:
+            print("Incohérence identifiée : vous savez désormais interpréter ces éléments.")
+            detective["score"] = detective["score"] + 10
+            return True
+        else:
+            detective["score"] = detective["score"] - 3
+            tentatives = tentatives - 1
+            if tentatives > 0:
+                print("Ce n'est pas la bonne interprétation (-3 points, {} tentative(s) restante(s)).".format(tentatives))
+    bonne = version["bonne_reponse"]
+    print("Trois erreurs. La bonne réponse était : {}. {}".format(bonne, version["choix"][bonne]))
+    return False

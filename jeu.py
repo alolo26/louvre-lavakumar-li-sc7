@@ -2,8 +2,8 @@ import random
 import time
 from utils import charger_fichier, ecrire_json, noter_au_journal
 from personnages import VISITEURS, EMPLOYES, CODES
-from indices import choisir_indices
-from mini_jeux import enigme_logique, mots_cles
+from indices import choisir_indices, analyser, afficher_cartes, afficher_scores
+from mini_jeux import enigme_logique, mots_cles, incoherence
 from enquete import trouver_personne, interroger
 from sauvegarde import verifier, charger, sauvegarder, effacer
 
@@ -192,6 +192,41 @@ def _chapitre3(detective, contexte, verite):
     entrer()
 
 
+def _chapitre4(detective, contexte, verite):
+    print("\n" + "=" * 62)
+    print("CHAPITRE 4 — ANALYSE DES INDICES")
+    print("=" * 62)
+    time.sleep(1)
+    print("Le laboratoire et le service vidéo rendent leurs conclusions :")
+    nombre_avant = len(detective["indices_trouves"])
+    _relever_indice(detective, "I02", verite)
+    _relever_indice(detective, "I06", verite)
+    if verite["type_affaire"] == "mise_en_scene":
+        _relever_indice(detective, "I08", verite)
+    if len(detective["indices_trouves"]) == nombre_avant:
+        print("Leurs analyses n'apportent aucun élément nouveau.")
+    time.sleep(1)
+
+    afficher_cartes(detective, verite)
+    time.sleep(1)
+
+    print("\nUn détail vous chiffonne dans le dossier. Examinez les incohérences.")
+    reussite = incoherence(detective, verite)
+
+    print("\nVous confrontez chaque indice aux emplois du temps : les scores de")
+    print("suspicion évoluent.")
+    scores = analyser(detective, verite)
+    afficher_scores(scores)
+
+    if reussite:
+        resultat = "identifiée"
+    else:
+        resultat = "non identifiée"
+    noter_au_journal("Chapitre 4 : analyse de {} indice(s), incohérence {}.".format(len(detective["indices_trouves"]), resultat))
+    detective["chapitre"] = 5
+    entrer()
+
+
 def debuter_enquete(detective):
     reprise = False
     if verifier():
@@ -218,6 +253,8 @@ def debuter_enquete(detective):
             _chapitre2(detective, contexte, verite)
         elif detective["chapitre"] == 3:
             _chapitre3(detective, contexte, verite)
+        elif detective["chapitre"] == 4:
+            _chapitre4(detective, contexte, verite)
         else:
             print("\nLe chapitre {} n'est pas encore disponible.".format(detective["chapitre"]))
             return

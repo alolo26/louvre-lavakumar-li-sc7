@@ -18,11 +18,11 @@ voleur avec complice, mise en scène (un innocent est piégé) ou faux vol.
 - Selena LAVAKUMAR
 
 ### Installation
-1.Cloner le dépôt :
+1. Cloner le dépôt :
    ```
    git clone https://github.com/alolo26/louvre-lavakumar-li-sc7.git
    ```
-3. Vérifier que le dossier `data/` contient les fichiers fournis : `visiteurs.json`,
+2. Vérifier que le dossier `data/` contient les fichiers fournis : `visiteurs.json`,
    `employes.json`, `objets_voles.json`, `indices.json`, `temoignages.json`, `enigmes.json`
    et `sauvegarde.json`.
 
@@ -85,7 +85,7 @@ Fichiers générés automatiquement : `verite_partie.json`, `journal_enquete.txt
 | 01/12 | Étape 1 : `utils`, `personnages`, `sauvegarde`, `main`, chapitre 1 | |
 | 08/12 | Étape 2 : `indices`, énigme logique, chapitre 2 | |
 | 15/12 | Étape 3 : `enquete`, mots-clés, chapitre 3 — dépôt intermédiaire (20/12) | |
-|  | Étape 4 : incohérence, horaires, chapitres 4 à 6, verdict | |
+| 21/12| Étape 4 : incohérence, horaires, chapitres 4 à 6, verdict | |
 |  | Tests finaux, README — dépôt final (02/01) | |
 
 ### Répartition des tâches
