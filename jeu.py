@@ -3,7 +3,7 @@ import time
 from utils import charger_fichier, ecrire_json, noter_au_journal
 from personnages import VISITEURS, EMPLOYES, CODES
 from indices import choisir_indices, analyser, afficher_cartes, afficher_scores
-from mini_jeux import enigme_logique, mots_cles, incoherence
+from mini_jeux import enigme_logique, mots_cles, incoherence, horaires
 from enquete import trouver_personne, interroger
 from sauvegarde import verifier, charger, sauvegarder, effacer
 
@@ -227,6 +227,34 @@ def _chapitre4(detective, contexte, verite):
     entrer()
 
 
+def _chapitre5(detective, contexte, verite):
+    print("\n" + "=" * 62)
+    print("CHAPITRE 5 — RECONSTITUTION CHRONOLOGIQUE")
+    print("=" * 62)
+    time.sleep(1)
+    print("Les journaux techniques de la nuit sont enfin exploitables.")
+    print("Reconstituez le déroulé des faits pour comprendre la mécanique du vol.")
+    reussite = horaires(detective)
+
+    if reussite:
+        _relever_indice(detective, "I07", verite)
+        if verite["type_affaire"] == "faux_vol":
+            _relever_indice(detective, "I09", verite)
+    else:
+        print("\nLa chronologie reste floue : aucun nouvel indice n'est relevé.")
+    time.sleep(1)
+
+    afficher_cartes(detective, verite)
+
+    if reussite:
+        resultat = "reconstituée"
+    else:
+        resultat = "non reconstituée"
+    noter_au_journal("Chapitre 5 : chronologie de la nuit {}, {} indice(s) au dossier.".format(resultat, len(detective["indices_trouves"])))
+    detective["chapitre"] = 6
+    entrer()
+
+
 def debuter_enquete(detective):
     reprise = False
     if verifier():
@@ -255,6 +283,8 @@ def debuter_enquete(detective):
             _chapitre3(detective, contexte, verite)
         elif detective["chapitre"] == 4:
             _chapitre4(detective, contexte, verite)
+        elif detective["chapitre"] == 5:
+            _chapitre5(detective, contexte, verite)
         else:
             print("\nLe chapitre {} n'est pas encore disponible.".format(detective["chapitre"]))
             return

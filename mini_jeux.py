@@ -1,4 +1,6 @@
+import random
 from utils import charger_fichier
+
 
 def _charger_enigme(identifiant):
     for enigme in charger_fichier("enigmes.json"):
@@ -97,4 +99,68 @@ def incoherence(detective, verite):
                 print("Ce n'est pas la bonne interprétation (-3 points, {} tentative(s) restante(s)).".format(tentatives))
     bonne = version["bonne_reponse"]
     print("Trois erreurs. La bonne réponse était : {}. {}".format(bonne, version["choix"][bonne]))
+    return False
+
+
+def _afficher_chronologie(enigme):
+    for evenement in enigme["evenements"]:
+        print("{} — {}".format(evenement["heure"], evenement["evenement"]))
+
+
+def horaires(detective):
+    enigme = _charger_enigme("E04")
+    alphabet = "abcdefghijklmnopqrstuvwxyz"
+
+    melange = []
+    for evenement in enigme["evenements"]:
+        melange.append(evenement)
+    while melange == enigme["evenements"]:
+        random.shuffle(melange)
+
+    lettres = []
+    for i in range(len(melange)):
+        lettres.append(alphabet[i])
+
+    attendue = []
+    for evenement in enigme["evenements"]:
+        for i in range(len(melange)):
+            if melange[i]["lettre"] == evenement["lettre"]:
+                attendue.append(lettres[i])
+
+    print("\n--- RECONSTRUCTION D'HORAIRES ---")
+    print("Six événements ont été extraits des journaux techniques. Remettez-les")
+    print("dans l'ordre chronologique en tapant leurs lettres (ex : a b c d e f).")
+    for i in range(len(melange)):
+        print("{}) {}".format(lettres[i], melange[i]["evenement"]))
+
+    tentatives = 3
+    while tentatives > 0:
+        saisie = input("Ordre chronologique : ").strip().lower().split()
+        if len(saisie) == 1:
+            saisie = list(saisie[0])
+
+        valide = True
+        if len(saisie) != len(lettres):
+            valide = False
+        deja_vues = []
+        for lettre in saisie:
+            if lettre not in lettres or lettre in deja_vues:
+                valide = False
+            deja_vues.append(lettre)
+
+        if not valide:
+            print("Saisie invalide : tapez les {} lettres, chacune une seule fois.".format(len(lettres)))
+        elif saisie == attendue:
+            print("Chronologie validée :")
+            _afficher_chronologie(enigme)
+            detective["score"] = detective["score"] + 10
+            return True
+        else:
+            detective["score"] = detective["score"] - 3
+            tentatives = tentatives - 1
+            if tentatives > 0:
+                print("Ordre incorrect (-3 points, {} tentative(s) restante(s)). Indice : {}".format(tentatives, enigme["indice"]))
+
+    print("Trois erreurs. Voici la chronologie correcte :")
+    _afficher_chronologie(enigme)
     return False
