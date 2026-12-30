@@ -21,16 +21,6 @@ def entrer():
     input("\nAppuyez sur Entrée pour continuer…")
 
 
-def _formater_montant(montant):
-    texte = str(montant)
-    resultat = ""
-    for i in range(len(texte)):
-        if i > 0 and (len(texte) - i) % 3 == 0:
-            resultat = resultat + " "
-        resultat = resultat + texte[i]
-    return resultat + " €"
-
-
 def _generer_partie():
     type_affaire = random.choice(TYPES_AFFAIRE)
 
@@ -99,11 +89,23 @@ def _chapitre1(detective, contexte, verite):
     time.sleep(1)
     print("\nListe des pièces disparues :")
     for objet in charger_fichier("objets_voles.json"):
-        print("  • {} — {} — vitrine {}, {} — {}".format(
-            objet["id"], objet["nom"], objet["vitrine"],
-            objet["emplacement"], _formater_montant(objet["valeur_estimee"])))
+        texte = str(objet["valeur_estimee"])
+        montant = ""
+        for i in range(len(texte)):
+            if i > 0 and (len(texte) - i) % 3 == 0:
+                montant = montant + " "
+            montant = montant + texte[i]
+        print("  • {} — {} — vitrine {}, {} — {} €".format(
+            objet["id"], objet["nom"], objet["vitrine"], objet["emplacement"], montant))
         time.sleep(0.5)
-    print("\nValeur totale estimée : {}".format(_formater_montant(verite["vol_au_depart"])))
+
+    texte = str(verite["vol_au_depart"])
+    total = ""
+    for i in range(len(texte)):
+        if i > 0 and (len(texte) - i) % 3 == 0:
+            total = total + " "
+        total = total + texte[i]
+    print("\nValeur totale estimée : {} €".format(total))
     print("\nVous rejoignez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme")
     print("neutralisé, et un personnel sous le choc. L'enquête commence.")
     noter_au_journal("Chapitre 1 terminé : découverte du vol de quatre bijoux.")

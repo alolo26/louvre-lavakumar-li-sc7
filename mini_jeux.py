@@ -102,11 +102,6 @@ def incoherence(detective, verite):
     return False
 
 
-def _afficher_chronologie(enigme):
-    for evenement in enigme["evenements"]:
-        print("{} — {}".format(evenement["heure"], evenement["evenement"]))
-
-
 def horaires(detective):
     enigme = _charger_enigme("E04")
     alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -152,15 +147,18 @@ def horaires(detective):
             print("Saisie invalide : tapez les {} lettres, chacune une seule fois.".format(len(lettres)))
         elif saisie == attendue:
             print("Chronologie validée :")
-            _afficher_chronologie(enigme)
+            for evenement in enigme["evenements"]:
+                print("{} — {}".format(evenement["heure"], evenement["evenement"]))
             detective["score"] = detective["score"] + 10
             return True
         else:
             detective["score"] = detective["score"] - 3
             tentatives = tentatives - 1
             if tentatives > 0:
-                print("Ordre incorrect (-3 points, {} tentative(s) restante(s)). Indice : {}".format(tentatives, enigme["indice"]))
+                print("Ordre incorrect (-3 points, {} tentative(s) restante(s)). Indice : {}".format(tentatives,
+                                                                                                     enigme["indice"]))
 
-    print("Trois erreurs. Voici la chronologie correcte :")
-    _afficher_chronologie(enigme)
-    return False
+        print("Trois erreurs. Voici la chronologie correcte :")
+        for evenement in enigme["evenements"]:
+            print("{} — {}".format(evenement["heure"], evenement["evenement"]))
+        return False

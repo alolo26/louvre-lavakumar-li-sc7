@@ -85,8 +85,10 @@ Fichiers générés automatiquement : `verite_partie.json`, `journal_enquete.txt
 | 01/12 | Étape 1 : `utils`, `personnages`, `sauvegarde`, `main`, chapitre 1 | |
 | 08/12 | Étape 2 : `indices`, énigme logique, chapitre 2 | |
 | 15/12 | Étape 3 : `enquete`, mots-clés, chapitre 3 — dépôt intermédiaire (20/12) | |
-| 21/12| Étape 4 : incohérence, horaires, chapitres 4 à 6, verdict | |
-|  | Tests finaux, README — dépôt final (02/01) | |
+| 21/12 | Étape 4 : incohérence, chapitre 4 |  |
+| 22/12 | Étape 4 : horaires, chapitre 5 | |
+| 24/12 | Étape 4 : chapitre 6, `_conclure`, verdict |
+| [jj/mm] | Tests finaux, README — dépôt final (02/01) |
 
 ### Répartition des tâches
 | Membre | Modules et fonctionnalités |
@@ -124,4 +126,16 @@ Fichiers générés automatiquement : `verite_partie.json`, `journal_enquete.txt
 | Mots-clés « RÉSERVES » | réponse acceptée | ✅ |
 | Affaire de type faux vol | I03, I04 et I05 ne sont jamais ajoutés | ✅ |
 | Quitter puis relancer | reprise au bon chapitre, même scénario | ✅ |
-| [chapitres 4 à 6]| | |
+| Incohérence : saisie « Z » | message d'erreur, aucune tentative perdue | ✅ |
+| Incohérence ratée trois fois | −3 par erreur, bonne réponse affichée | ✅ |
+| Horaires : « debcfa » collé ou en majuscules | saisie acceptée | ✅ |
+| Horaires : lettre en double ou manquante | saisie refusée, aucune tentative perdue | ✅ |
+| Horaires ratés trois fois | chronologie correcte affichée, I07 non ajouté | ✅ |
+| Accusation : code inconnu ou employé désigné comme coupable | message d'erreur, nouvelle saisie | ✅ |
+| Faux vol, accusation « aucun » | affaire résolue (+60), I10 ajouté au chapitre 6 | ✅ |
+| Bon coupable, complice oublié | coupable trouvé, complice manquant (+30) | ✅ |
+| Accusation du visiteur piégé (mise en scène) | erreur judiciaire (+10) | ✅ |
+| Aucune accusation alors qu'un vol a eu lieu | affaire non résolue (+5) | ✅ |
+| Fin de partie | rapport final écrit, sauvegarde effacée, nouvelle partie au lancement suivant | ✅ |
+
+## A SUPPRIMER POUR LE RENDU FINAL 
