@@ -155,10 +155,9 @@ def horaires(detective):
             detective["score"] = detective["score"] - 3
             tentatives = tentatives - 1
             if tentatives > 0:
-                print("Ordre incorrect (-3 points, {} tentative(s) restante(s)). Indice : {}".format(tentatives,
-                                                                                                     enigme["indice"]))
+                print("Ordre incorrect (-3 points, {} tentative(s) restante(s)). Indice : {}".format(tentatives, enigme["indice"]))
 
-        print("Trois erreurs. Voici la chronologie correcte :")
-        for evenement in enigme["evenements"]:
-            print("{} — {}".format(evenement["heure"], evenement["evenement"]))
-        return False
+    print("Trois erreurs. Voici la chronologie correcte :")
+    for evenement in enigme["evenements"]:
+        print("{} — {}".format(evenement["heure"], evenement["evenement"]))
+    return False
