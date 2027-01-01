@@ -22,9 +22,7 @@ voleur avec complice, mise en scène (un innocent est piégé) ou faux vol.
    ```
    git clone https://github.com/alolo26/louvre-lavakumar-li-sc7.git
    ```
-2. Vérifier que le dossier `data/` contient les fichiers fournis : `visiteurs.json`,
-   `employes.json`, `objets_voles.json`, `indices.json`, `temoignages.json`, `enigmes.json`
-   et `sauvegarde.json`.
+2. Lancer le fichier `main.py` avec **Run 'main'** : le jeu démarre dans la console en bas de PyCharm.
 
 ### Utilisation
 Lancer le jeu **depuis la racine du projet** :
@@ -137,5 +135,28 @@ Fichiers générés automatiquement : `verite_partie.json`, `journal_enquete.txt
 | Accusation du visiteur piégé (mise en scène) | erreur judiciaire (+10) | ✅ |
 | Aucune accusation alors qu'un vol a eu lieu | affaire non résolue (+5) | ✅ |
 | Fin de partie | rapport final écrit, sauvegarde effacée, nouvelle partie au lancement suivant | ✅ |
+
+### Captures d'écran
+
+**Chapitre 1 — Découverte du vol**
+![Chapitre 1](captures d'écran/chapitre1.png)
+
+**Chapitre 2 — Énigme logique**
+![Chapitre 2](captures d'écran/chapitre2.png)
+
+**Chapitre 3 — Interrogatoires et mots-clés**
+![Chapitre 3](captures d'écran/chapitre3.png)
+
+**Chapitre 4 — Analyse des indices et scores de suspicion**
+![Chapitre 4](captures d'écran/chapitre4.png)
+
+**Chapitre 5 — Reconstruction des horaires**
+![Chapitre 5](captures d'écran/chapitre5.png)
+
+**Chapitre 6 — Accusation et verdict (affaire résolue)**
+![Chapitre 6](captures d'écran/chapitre6.png)
+
+**Reprise d'une partie sauvegardée**
+![Reprise](captures d'écran/reprise.png)
 
 ## A SUPPRIMER POUR LE RENDU FINAL 
