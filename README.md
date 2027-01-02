@@ -86,7 +86,7 @@ Fichiers générés automatiquement : `verite_partie.json`, `journal_enquete.txt
 | 21/12 | Étape 4 : incohérence, chapitre 4 |  |
 | 22/12 | Étape 4 : horaires, chapitre 5 | |
 | 24/12 | Étape 4 : chapitre 6, `_conclure`, verdict |
-| [jj/mm] | Tests finaux, README — dépôt final (02/01) |
+| 31/12 | Tests finaux, README — dépôt final (02/01) |
 
 ### Répartition des tâches
 | Membre | Modules et fonctionnalités |
@@ -158,5 +158,3 @@ Fichiers générés automatiquement : `verite_partie.json`, `journal_enquete.txt
 
 **Reprise d'une partie sauvegardée**
 ![Reprise](captures d'écran/reprise.png)
-
-## A SUPPRIMER POUR LE RENDU FINAL 
